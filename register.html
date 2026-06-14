@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — DevConnect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <div class="auth-wrapper">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left d-none d-lg-flex">
+      <div class="brand-logo">
+        <i class="bi bi-code-slash"></i>
+        <span>DevConnect</span>
+      </div>
+      <div class="left-content">
+        <h2>Join thousands<br/>of <span>developers.</span></h2>
+        <p>Create your free account and start building, collaborating, and shipping faster than ever.</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong>10K+</strong>
+            <span>Developers</span>
+          </div>
+          <div class="stat-box">
+            <strong>50K+</strong>
+            <span>Projects</span>
+          </div>
+          <div class="stat-box">
+            <strong>99.9%</strong>
+            <span>Uptime</span>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-text">"DevConnect transformed how our team collaborates on PHP projects. Highly recommended!"</div>
+          <div class="testimonial-author">
+            <div class="avatar-small">SG</div>
+            <div>
+              <strong>Sameera Gurramkonda</strong>
+              <span>Full Stack Developer Intern</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="left-footer">
+        <span>ApexPlanet Internship — Task 2</span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-card register-card">
+
+        <div class="mobile-brand d-lg-none">
+          <i class="bi bi-code-slash"></i>
+          <span>DevConnect</span>
+        </div>
+
+        <div class="auth-header">
+          <h1>Create account</h1>
+          <p>Already have an account? <a href="login.html">Sign in</a></p>
+        </div>
+
+        <!-- Social -->
+        <div class="social-btns">
+          <button class="social-btn" type="button"><i class="bi bi-google"></i> Google</button>
+          <button class="social-btn" type="button"><i class="bi bi-github"></i> GitHub</button>
+        </div>
+
+        <div class="divider"><span>or register with email</span></div>
+
+        <!-- Register Form -->
+        <form id="registerForm" novalidate>
+
+          <!-- Name Row -->
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="form-group-custom">
+                <label for="firstName">First name</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-person input-icon"></i>
+                  <input type="text" id="firstName" class="form-control custom-input" placeholder="Sameera"/>
+                </div>
+                <div class="error-msg" id="firstNameErr"></div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group-custom">
+                <label for="lastName">Last name</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-person input-icon"></i>
+                  <input type="text" id="lastName" class="form-control custom-input" placeholder="Gurramkonda"/>
+                </div>
+                <div class="error-msg" id="lastNameErr"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group-custom">
+            <label for="regEmail">Email address</label>
+            <div class="input-wrapper">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" id="regEmail" class="form-control custom-input" placeholder="you@example.com"/>
+              <span class="input-status" id="emailStatus"></span>
+            </div>
+            <div class="error-msg" id="regEmailErr"></div>
+          </div>
+
+          <div class="form-group-custom">
+            <label for="username">Username</label>
+            <div class="input-wrapper">
+              <i class="bi bi-at input-icon"></i>
+              <input type="text" id="username" class="form-control custom-input" placeholder="sameera_dev"/>
+              <span class="input-status" id="usernameStatus"></span>
+            </div>
+            <div class="error-msg" id="usernameErr"></div>
+          </div>
+
+          <div class="form-group-custom">
+            <label for="regPassword">Password</label>
+            <div class="input-wrapper">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="regPassword" class="form-control custom-input" placeholder="Min. 8 characters"/>
+              <button type="button" class="toggle-pw" id="toggleRegPw" tabindex="-1">
+                <i class="bi bi-eye" id="regPwIcon"></i>
+              </button>
+            </div>
+            <div class="error-msg" id="regPasswordErr"></div>
+            <!-- Password strength -->
+            <div class="pw-strength" id="pwStrength">
+              <div class="strength-bars">
+                <div class="strength-bar" id="bar1"></div>
+                <div class="strength-bar" id="bar2"></div>
+                <div class="strength-bar" id="bar3"></div>
+                <div class="strength-bar" id="bar4"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel">Too short</span>
+            </div>
+          </div>
+
+          <div class="form-group-custom">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-wrapper">
+              <i class="bi bi-lock-fill input-icon"></i>
+              <input type="password" id="confirmPassword" class="form-control custom-input" placeholder="Re-enter your password"/>
+              <button type="button" class="toggle-pw" id="toggleConfirmPw" tabindex="-1">
+                <i class="bi bi-eye" id="confirmPwIcon"></i>
+              </button>
+            </div>
+            <div class="error-msg" id="confirmPasswordErr"></div>
+          </div>
+
+          <div class="form-group-custom">
+            <label for="role">I am a</label>
+            <div class="input-wrapper">
+              <i class="bi bi-briefcase input-icon"></i>
+              <select id="role" class="form-control custom-input custom-select">
+                <option value="">Select your role</option>
+                <option value="student">Student Developer</option>
+                <option value="intern">Intern</option>
+                <option value="junior">Junior Developer</option>
+                <option value="senior">Senior Developer</option>
+                <option value="freelancer">Freelancer</option>
+              </select>
+            </div>
+            <div class="error-msg" id="roleErr"></div>
+          </div>
+
+          <div class="terms-check">
+            <div class="form-check custom-check">
+              <input class="form-check-input" type="checkbox" id="agreeTerms"/>
+              <label class="form-check-label" for="agreeTerms">
+                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+            <div class="error-msg" id="termsErr"></div>
+          </div>
+
+          <button type="submit" class="btn-auth" id="registerBtn">
+            <span class="btn-text">Create account</span>
+            <span class="btn-loader d-none"><span class="spinner"></span> Creating account...</span>
+          </button>
+
+          <div class="success-msg d-none" id="registerSuccess">
+            <i class="bi bi-check-circle-fill"></i> Account created! Welcome to DevConnect 🎉
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

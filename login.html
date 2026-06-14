@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — DevConnect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+  <div class="auth-wrapper">
+    <!-- LEFT PANEL -->
+    <div class="auth-left d-none d-lg-flex">
+      <div class="brand-logo">
+        <i class="bi bi-code-slash"></i>
+        <span>DevConnect</span>
+      </div>
+      <div class="left-content">
+        <h2>Welcome back,<br/><span>developer.</span></h2>
+        <p>Sign in to continue building amazing things. Your code, projects and team are waiting.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+            <div><strong>Secure Authentication</strong><p>Your data is protected with industry-standard encryption</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+            <div><strong>Fast & Reliable</strong><p>Built with PHP & MySQL for high performance</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="bi bi-people"></i></div>
+            <div><strong>Team Collaboration</strong><p>Work seamlessly with your development team</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="left-footer">
+        <span>ApexPlanet Internship — Task 2</span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-card">
+
+        <!-- Mobile brand -->
+        <div class="mobile-brand d-lg-none">
+          <i class="bi bi-code-slash"></i>
+          <span>DevConnect</span>
+        </div>
+
+        <div class="auth-header">
+          <h1>Sign in</h1>
+          <p>Don't have an account? <a href="register.html">Create one</a></p>
+        </div>
+
+        <!-- Social Login -->
+        <div class="social-btns">
+          <button class="social-btn" type="button">
+            <i class="bi bi-google"></i> Google
+          </button>
+          <button class="social-btn" type="button">
+            <i class="bi bi-github"></i> GitHub
+          </button>
+        </div>
+
+        <div class="divider"><span>or continue with email</span></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+
+          <div class="form-group-custom">
+            <label for="loginEmail">Email address</label>
+            <div class="input-wrapper">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" id="loginEmail" class="form-control custom-input" placeholder="you@example.com" autocomplete="email"/>
+            </div>
+            <div class="error-msg" id="loginEmailErr"></div>
+          </div>
+
+          <div class="form-group-custom">
+            <div class="label-row">
+              <label for="loginPassword">Password</label>
+              <a href="forgot.html" class="forgot-link">Forgot password?</a>
+            </div>
+            <div class="input-wrapper">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="loginPassword" class="form-control custom-input" placeholder="Enter your password" autocomplete="current-password"/>
+              <button type="button" class="toggle-pw" id="toggleLoginPw" tabindex="-1">
+                <i class="bi bi-eye" id="loginPwIcon"></i>
+              </button>
+            </div>
+            <div class="error-msg" id="loginPasswordErr"></div>
+          </div>
+
+          <div class="remember-row">
+            <div class="form-check custom-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe"/>
+              <label class="form-check-label" for="rememberMe">Remember me for 30 days</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth" id="loginBtn">
+            <span class="btn-text">Sign in</span>
+            <span class="btn-loader d-none"><span class="spinner"></span> Signing in...</span>
+          </button>
+
+          <div class="success-msg d-none" id="loginSuccess">
+            <i class="bi bi-check-circle-fill"></i> Login successful! Redirecting...
+          </div>
+
+        </form>
+
+        <div class="auth-footer-note">
+          By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
